@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter_Tight, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { EnchantedBackground } from "@/components/background/EnchantedBackground";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { Cursor } from "@/components/cursor/Cursor";
 import { Intro } from "@/components/intro/Intro";
@@ -95,7 +96,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body className="grain bg-ink text-fg">
+      <body className="grain text-fg">
         <a
           href="#main"
           className="sr-only z-[130] rounded-full bg-teal px-5 py-3 text-sm font-medium text-on-teal focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
@@ -103,6 +104,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <AppProviders>
+          <EnchantedBackground />
           <Intro />
           <Nav />
           {children}

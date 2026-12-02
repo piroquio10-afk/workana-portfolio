@@ -54,7 +54,7 @@ export function Experience() {
   }, [open]);
 
   return (
-    <section id="experience" aria-labelledby="experience-title" className="relative border-t border-white/[0.06] bg-graphite py-28 md:py-40">
+    <section id="experience" aria-labelledby="experience-title" className="relative border-t border-white/[0.06] bg-graphite/45 py-28 md:py-40">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_10%_0%,rgba(43,191,174,0.07),transparent)]" />
       <div className="container-x relative">
         <SectionHeader
@@ -132,7 +132,14 @@ export function Experience() {
                   </span>
 
                   <div data-reveal>
-                  <article className={cn("transition-opacity duration-700", isActive ? "opacity-100" : "lg:opacity-55")}>
+                  <article
+                    className={cn(
+                      "glass relative rounded-[24px] border p-6 transition-[opacity,border-color,box-shadow] duration-700 md:p-9",
+                      isActive
+                        ? "glow-border border-transparent opacity-100 shadow-[0_30px_80px_-40px_rgba(43,191,174,0.45)]"
+                        : "border-white/[0.07] lg:opacity-60",
+                    )}
+                  >
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                       <p className="eyebrow text-muted">{job.period}</p>
                       {job.engagement && (
@@ -145,7 +152,12 @@ export function Experience() {
                     <p className="mt-2 text-[1rem] text-teal-bright/90">{job.role}</p>
 
                     <div className="mt-7 grid gap-6 sm:grid-cols-[auto_1fr] sm:items-end sm:gap-10">
-                      <p className="font-display text-[clamp(2.6rem,5vw,4.25rem)] font-semibold leading-none tracking-[-0.05em] text-metal">
+                      <p
+                        className={cn(
+                          "font-display text-[clamp(2.6rem,5vw,4.25rem)] font-semibold leading-none tracking-[-0.05em]",
+                          isActive ? "text-aurora" : "text-metal",
+                        )}
+                      >
                         {job.highlight.value}
                       </p>
                       <p className="max-w-xs pb-1.5 text-sm leading-snug text-muted">{job.highlight.label}</p>

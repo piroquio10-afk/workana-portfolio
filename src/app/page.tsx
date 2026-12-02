@@ -9,6 +9,7 @@ import { MotionLab } from "@/components/sections/lab/MotionLab";
 import { Marquee } from "@/components/sections/Marquee";
 import { Projects } from "@/components/sections/projects/Projects";
 import { ResumeBand } from "@/components/sections/ResumeBand";
+import { Showcase } from "@/components/sections/showcase/Showcase";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
         <Marquee />
         <Expertise />
         <Experience />
+        <Showcase />
         <Projects />
         <MotionLab />
         <About />

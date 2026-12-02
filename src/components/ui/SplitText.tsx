@@ -1,4 +1,4 @@
-import { createElement, Fragment, type ElementType } from "react";
+import { createElement, Fragment, type CSSProperties, type ElementType } from "react";
 import { cn } from "@/lib/utils";
 
 export interface SplitPart {
@@ -23,6 +23,8 @@ interface SplitTextProps {
   /** Insert a line break before the segment at this index. */
   breakBefore?: number[];
   id?: string;
+  /** Class applied to each word's mask wrapper (safe for CSS animations: GSAP only moves the inner span). */
+  wordClassName?: string;
 }
 
 /**
@@ -38,9 +40,14 @@ export function SplitText({
   mode = "auto",
   breakBefore = [],
   id,
+  wordClassName,
 }: SplitTextProps) {
   const parts: SplitPart[] = typeof text === "string" ? [{ text }] : text;
   const plain = parts.map((p) => p.text).join(" ");
+  // Running index exposed as --ci so CSS can stagger per-character / per-word effects.
+  let n = 0;
+  let w = 0;
+  const idx = () => ({ "--ci": n++ }) as CSSProperties;
 
   const content = (
     <>
@@ -53,15 +60,15 @@ export function SplitText({
               {breakBefore.includes(pi) && <br />}
               {words.map((word, wi) => (
                 <Fragment key={wi}>
-                  <span className="split-word inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
+                  <span style={{ "--wi": w++ } as CSSProperties} className={cn("split-word inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom", wordClassName)}>
                     {chars ? (
                       word.split("").map((c, ci) => (
-                        <span key={ci} className={cn("split-inner inline-block will-change-transform", innerClassName, part.className)}>
+                        <span key={ci} style={idx()} className={cn("split-inner inline-block will-change-transform", innerClassName, part.className)}>
                           {c}
                         </span>
                       ))
                     ) : (
-                      <span className={cn("split-inner inline-block will-change-transform", innerClassName, part.className)}>
+                      <span style={idx()} className={cn("split-inner inline-block will-change-transform", innerClassName, part.className)}>
                         {word}
                       </span>
                     )}

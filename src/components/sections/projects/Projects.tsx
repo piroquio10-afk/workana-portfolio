@@ -35,13 +35,13 @@ export function Projects() {
   };
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="relative py-28 md:py-40">
+    <section id="case-studies" aria-labelledby="case-studies-title" className="relative py-28 md:py-40">
       <div className="container-x">
         <SectionHeader
           index="04"
-          label="Selected work"
-          id="projects-title"
-          title={[{ text: "Selected work," }, { text: "measured in outcomes.", className: accent }]}
+          label="Case studies"
+          id="case-studies-title"
+          title={[{ text: "Engineering work," }, { text: "measured in outcomes.", className: accent }]}
           breakBefore={[1]}
           aside={
             <p data-reveal className="text-[1.02rem] leading-relaxed text-muted">

@@ -18,6 +18,8 @@ All copy and data live in `src/content/` — components never hard-code facts.
 | --- | --- |
 | `site.ts` | Name, role, hero text, **availability indicator**, resume file, portrait, **contact links**, nav, hero stats |
 | `skills.ts` | Expertise categories |
+| `skillIcons.ts` | Icon and brand colour for each skill |
+| `showcase.ts` | Project showcase (clips live in `public/work/<slug>.webm/.mp4/.webp`) |
 | `experience.ts` | Career timeline |
 | `projects.ts` | Selected work (instructions for adding projects are at the top of the file) |
 | `education.ts` | Education, certifications, languages |

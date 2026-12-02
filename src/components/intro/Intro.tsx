@@ -5,6 +5,7 @@ import { useApp } from "@/components/providers/AppProviders";
 import { SplitText } from "@/components/ui/SplitText";
 import { site } from "@/content/site";
 import { gsap } from "@/lib/gsap";
+import { IntroMagic } from "./IntroMagic";
 
 /**
  * ~2.6s cinematic opener: monogram → luminous line → name → curtain split.
@@ -45,7 +46,7 @@ export function Intro() {
         .fromTo(".intro-line", { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "expo.inOut" }, 0.35)
         .fromTo(".intro-name .split-inner", { yPercent: 115, y: 0 }, { yPercent: 0, duration: 0.9, stagger: 0.018 }, 0.8)
         .fromTo(".intro-meta", { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.7 }, 1.05)
-        .addLabel("exit", 2.0)
+        .addLabel("exit", 2.5)
         .to(".intro-content", { autoAlpha: 0, y: -14, duration: 0.45, ease: "power2.in" }, "exit")
         .to(".intro-skip", { autoAlpha: 0, duration: 0.3 }, "exit")
         .call(() => setIntroDone(true), [], "exit+=0.3")
@@ -78,8 +79,9 @@ export function Intro() {
 
   return (
     <div ref={rootRef} className="intro-root fixed inset-0 z-[110] items-center justify-center">
-      <div className="intro-panel-top absolute inset-x-0 top-0 h-1/2 bg-ink" />
-      <div className="intro-panel-bottom absolute inset-x-0 bottom-0 h-1/2 bg-ink" />
+      <div className="intro-panel-top absolute inset-x-0 top-0 h-1/2 bg-ink bg-[radial-gradient(ellipse_60%_90%_at_50%_100%,rgba(139,92,246,0.16),transparent_70%)]" />
+      <div className="intro-panel-bottom absolute inset-x-0 bottom-0 h-1/2 bg-ink bg-[radial-gradient(ellipse_60%_90%_at_50%_0%,rgba(43,191,174,0.16),transparent_70%)]" />
+      <IntroMagic className="intro-content pointer-events-none absolute inset-0" />
 
       <div
         aria-hidden
@@ -93,7 +95,7 @@ export function Intro() {
             chars
             text={site.initials}
             className="intro-mono font-display text-[clamp(4.5rem,15vw,11rem)] font-semibold leading-[0.8] tracking-[-0.06em]"
-            innerClassName="text-metal"
+            innerClassName="text-aurora"
           />
           <span className="intro-mono overflow-hidden self-end pb-[0.7em] text-[clamp(1rem,3vw,2rem)] leading-none">
             <span className="split-inner inline-block text-teal">●</span>

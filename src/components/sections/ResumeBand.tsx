@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Download, FileText } from "lucide-react";
 import { useApp } from "@/components/providers/AppProviders";
@@ -8,7 +8,7 @@ import { site } from "@/content/site";
 export function ResumeBand() {
   const { setResumeOpen } = useApp();
   return (
-    <section id="resume" aria-labelledby="resume-band-title" className="relative overflow-hidden border-y border-white/[0.06] bg-graphite">
+    <section id="resume" aria-labelledby="resume-band-title" className="relative overflow-hidden border-y border-white/[0.06] bg-graphite/55">
       <div aria-hidden className="shimmer-line absolute inset-x-0 top-0 h-px opacity-60" />
       <div className="container-x relative grid items-center gap-10 py-16 md:grid-cols-12 md:py-20">
         <div data-reveal className="flex items-center gap-6 md:col-span-7">
@@ -27,7 +27,7 @@ export function ResumeBand() {
               The full record, <span className="font-serif italic text-teal-bright">in one PDF.</span>
             </h2>
             <p className="mt-3 text-sm text-muted">
-              Original resume · {site.resume.language} · PDF, {site.resume.size}
+              Original resume Â· {site.resume.language} Â· PDF, {site.resume.size}
             </p>
           </div>
         </div>
