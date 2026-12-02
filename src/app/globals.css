@@ -1,0 +1,437 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens ───────────────────────── */
+@theme inline {
+  --color-ink: #050607;
+  --color-graphite: #0b0d0f;
+  --color-graphite-2: #111417;
+  --color-graphite-3: #181c20;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+  --color-fg: #eceef0;
+  --color-muted: #a1a9b0;
+  --color-subtle: #7f878e;
+  --color-teal: #2bbfae;
+  --color-teal-bright: #5fe0d0;
+  --color-teal-deep: #0f4a44;
+  --color-on-teal: #03110f;
+
+  --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  color-scheme: dark;
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-fg);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-teal);
+    color: var(--color-on-teal);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  img {
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  section[id] {
+    scroll-margin-top: 0;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+html.scroll-locked {
+  overflow: hidden;
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+@utility container-x {
+  width: 100%;
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@utility text-metal {
+  background-image: linear-gradient(180deg, #ffffff 0%, #dfe4e8 45%, #9aa3ab 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-teal-metal {
+  background-image: linear-gradient(180deg, #a6fff3 0%, #2bbfae 60%, #178578 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+@utility hairline {
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.14) 20%, rgb(255 255 255 / 0.14) 80%, transparent);
+  height: 1px;
+}
+
+/* Film grain — static, GPU cheap */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ───────────────────────── Initial motion states (JS only) ───────────────────────── */
+.intro-root {
+  display: none;
+}
+html.js[data-intro="play"] .intro-root {
+  display: flex;
+}
+
+html.js [data-reveal] {
+  opacity: 0;
+}
+html.js [data-split]:not([data-split="manual"]) .split-inner,
+html.js .hero-name .split-inner {
+  transform: translateY(115%);
+}
+html.js .hero-fade {
+  opacity: 0;
+}
+html.js .hero-portrait-mask {
+  clip-path: inset(100% 0% 0% 0%);
+}
+html.js .hero-line,
+html.js .intro-line {
+  transform: scaleX(0);
+}
+html.js .intro-root .split-inner {
+  transform: translateY(115%);
+}
+html.js .intro-meta {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal],
+  html.js .hero-fade {
+    opacity: 1 !important;
+  }
+  html.js [data-split] .split-inner,
+  html.js .hero-name .split-inner {
+    transform: none !important;
+  }
+  html.js .hero-portrait-mask {
+    clip-path: none !important;
+  }
+  html.js .hero-line {
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ───────────────────────── Custom cursor ───────────────────────── */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+html.has-cursor input,
+html.has-cursor textarea,
+html.has-cursor select {
+  cursor: text !important;
+}
+
+.cursor-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 120;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.cursor-root.is-visible {
+  opacity: 1;
+}
+.cursor-canvas {
+  position: fixed;
+  inset: 0;
+  transition: opacity 0.3s;
+}
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+.cursor-dot-inner {
+  --ds: 1;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #fff;
+  transform: translate(-50%, -50%) scale(var(--ds));
+  transition:
+    transform 0.35s var(--ease-out),
+    background-color 0.3s;
+}
+.cursor-ring-inner {
+  --rs: 1;
+  --down: 1;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.32);
+  transform: translate(-50%, -50%) scale(calc(var(--rs) * var(--down)));
+  transition:
+    transform 0.55s var(--ease-out),
+    background-color 0.4s,
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+.cursor-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  opacity: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-on-teal);
+  transition:
+    opacity 0.3s,
+    transform 0.45s var(--ease-out);
+}
+.cursor-root.is-down .cursor-ring-inner {
+  --down: 0.82;
+}
+.cursor-root[data-mode="link"] .cursor-ring-inner {
+  --rs: 1.5;
+  border-color: rgb(43 191 174 / 0.8);
+  background-color: rgb(43 191 174 / 0.08);
+}
+.cursor-root[data-mode="link"] .cursor-dot-inner {
+  --ds: 0.7;
+  background: var(--color-teal);
+}
+.cursor-root[data-mode="button"] .cursor-ring-inner {
+  --rs: 1.9;
+  border-color: rgb(43 191 174 / 0.55);
+  background-color: rgb(43 191 174 / 0.1);
+  box-shadow: 0 0 40px rgb(43 191 174 / 0.25);
+}
+.cursor-root[data-mode="button"] .cursor-dot-inner {
+  --ds: 0;
+}
+.cursor-root[data-mode="nav"] .cursor-ring-inner {
+  --rs: 1.2;
+  border-color: var(--color-teal);
+  box-shadow:
+    0 0 20px rgb(43 191 174 / 0.45),
+    inset 0 0 12px rgb(43 191 174 / 0.25);
+}
+.cursor-root[data-mode="nav"] .cursor-dot-inner {
+  background: var(--color-teal-bright);
+}
+.cursor-root[data-mode="view"] .cursor-ring-inner {
+  --rs: 2.7;
+  border-color: var(--color-teal);
+  background-color: var(--color-teal);
+  box-shadow: 0 0 60px rgb(43 191 174 / 0.35);
+}
+.cursor-root[data-mode="view"] .cursor-dot-inner {
+  --ds: 0;
+}
+.cursor-root[data-mode="image"] .cursor-ring-inner {
+  --rs: 2.2;
+  border-color: rgb(255 255 255 / 0.6);
+  background-color: rgb(5 6 7 / 0.35);
+}
+.cursor-root[data-mode="image"] .cursor-label {
+  color: #fff;
+}
+.cursor-root[data-mode="image"] .cursor-dot-inner {
+  --ds: 0;
+}
+.cursor-root.has-label .cursor-label {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+.cursor-root[data-mode="hidden"] .cursor-ring-inner,
+.cursor-root[data-mode="hidden"] .cursor-dot-inner {
+  --rs: 0;
+  --ds: 0;
+}
+.cursor-root[data-mode="hidden"] .cursor-canvas {
+  opacity: 0;
+}
+
+/* ───────────────────────── Keyframes ───────────────────────── */
+@keyframes drift-a {
+  0%,
+  100% {
+    transform: translate3d(-10%, -6%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.15);
+  }
+}
+@keyframes drift-b {
+  0%,
+  100% {
+    transform: translate3d(6%, 8%, 0) scale(1.1);
+  }
+  50% {
+    transform: translate3d(-8%, -4%, 0) scale(0.95);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes marquee-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-drift-a {
+  animation: drift-a 22s ease-in-out infinite;
+}
+.animate-drift-b {
+  animation: drift-b 28s ease-in-out infinite;
+}
+.animate-pulse-ring {
+  animation: pulse-ring 2.2s var(--ease-out) infinite;
+}
+.animate-scroll-cue {
+  animation: scroll-cue 2.4s var(--ease-in-out-expo) infinite;
+}
+.animate-dash {
+  animation: dash-flow 2.4s linear infinite;
+}
+.animate-spin-slow {
+  animation: spin-slow 60s linear infinite;
+}
+
+.marquee-track {
+  animation: marquee 48s linear infinite;
+}
+.marquee-track-reverse {
+  animation: marquee-reverse 56s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:hover .marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+.shimmer-line {
+  background: linear-gradient(90deg, transparent 0%, rgb(43 191 174 / 0.9) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3.2s linear infinite;
+}
+
+/* Textarea autofill / inputs */
+input:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-fg);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-graphite) inset;
+  transition: background-color 9999s;
+}

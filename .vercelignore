@@ -1,0 +1,5 @@
+node_modules
+.next
+/jonathan.png
+/resume.pdf
+.env*.local
