@@ -9,3 +9,6 @@ next-env.d.ts
 # originals (copies live in /public)
 /jonathan.png
 /resume.pdf
+
+# Local Netlify folder
+.netlify
