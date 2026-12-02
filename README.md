@@ -1,4 +1,4 @@
-# Jonathan Ferreira Dos Santos — Portfolio
+# Workana Portfolio
 
 Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · GSAP + ScrollTrigger · Framer Motion · Three.js · Lenis
 
