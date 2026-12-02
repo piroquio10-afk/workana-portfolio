@@ -22,7 +22,6 @@ const offsets = ["", "md:mt-40", "md:-mt-10", "md:mt-28", "md:mt-12", "md:mt-24"
 export function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
-  const { scrollTo } = useApp();
 
   const closeProject = useCallback(() => {
     setSelected(null);
@@ -114,28 +113,6 @@ export function Projects() {
                 </article>
               );
             })}
-          </div>
-
-          <div data-reveal className="mt-24 flex flex-col items-start justify-between gap-6 border-t border-white/[0.08] pt-10 md:mt-32 md:flex-row md:items-center">
-            <p className="max-w-xl font-display text-[clamp(1.3rem,2.2vw,1.9rem)] leading-tight tracking-[-0.02em] text-fg/90">
-              Want the details behind these numbers?{" "}
-              <span className="font-serif italic text-teal-bright">I’m happy to walk you through them.</span>
-            </p>
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollTo("#contact");
-              }}
-              data-cursor="link"
-              className="group inline-flex items-center gap-3 text-[0.78rem] font-medium uppercase tracking-[0.14em]"
-            >
-              <span className="relative">
-                Start a conversation
-                <span className="absolute -bottom-1 left-0 h-px w-full origin-right scale-x-100 bg-teal transition-transform duration-500 group-hover:origin-left group-hover:scale-x-0" />
-              </span>
-              <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
-            </a>
           </div>
 
           <ProjectModal

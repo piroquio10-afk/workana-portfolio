@@ -16,7 +16,7 @@ All copy and data live in `src/content/` — components never hard-code facts.
 
 | File | What it controls |
 | --- | --- |
-| `site.ts` | Name, role, hero text, **availability indicator**, resume file, portrait, **contact links**, nav, hero stats |
+| `site.ts` | Name, role, hero text, **availability indicator**, resume file, portrait, nav, hero stats |
 | `skills.ts` | Expertise categories |
 | `skillIcons.ts` | Icon and brand colour for each skill |
 | `showcase.ts` | Project showcase (clips live in `public/work/<slug>.webm/.mp4/.webp`) |
@@ -26,11 +26,9 @@ All copy and data live in `src/content/` — components never hard-code facts.
 
 ### Before publishing
 
-1. **Contact links** — fill `site.contact.email`, `github`, `linkedin` in `src/content/site.ts`. Empty values are hidden.
-2. **Contact form** — copy `.env.example` to `.env.local` and set either `RESEND_API_KEY` + `CONTACT_TO_EMAIL`, or `CONTACT_WEBHOOK_URL`. Until then the form validates but tells visitors delivery isn't set up.
-3. **Availability** — set `site.availability.status` to `available`, `selective` or `unavailable`, and edit its label.
-4. **Domain** — set `NEXT_PUBLIC_SITE_URL` for canonical URLs, sitemap and Open Graph.
-5. **Project screenshots** — add an `image` to an entry in `projects.ts` to replace its illustrative visual.
+1. **Availability** — set `site.availability.status` to `available`, `selective` or `unavailable`, and edit its label.
+2. **Domain** — set `NEXT_PUBLIC_SITE_URL` for canonical URLs, sitemap and Open Graph.
+3. **Project screenshots** — add an `image` to an entry in `projects.ts` to replace its illustrative visual.
 
 ## Assets
 

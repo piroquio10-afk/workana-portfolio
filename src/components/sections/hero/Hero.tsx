@@ -231,9 +231,6 @@ export function Hero() {
               <ButtonLink href={site.resume.href} download={site.resume.fileName} variant="ghost" icon={<Download aria-hidden />}>
                 Download resume
               </ButtonLink>
-              <ButtonLink href="#contact" onClick={(e) => jump(e, "contact")} variant="quiet" className="px-3">
-                Contact me
-              </ButtonLink>
             </div>
           </div>
 

@@ -5,13 +5,6 @@
 
 export type AvailabilityStatus = "available" | "selective" | "unavailable";
 
-export interface SocialLink {
-  label: string;
-  href: string;
-  /** Text shown next to the label, e.g. "@username". */
-  handle?: string;
-}
-
 export const site = {
   name: "Jonathan Ferreira Dos Santos",
   nameLines: ["Jonathan Ferreira", "Dos Santos"] as const,
@@ -27,7 +20,7 @@ export const site = {
   careerStartYear: 2014,
 
   /**
-   * Availability indicator shown in the hero, menu and contact section.
+   * Availability indicator shown in the hero and menu.
    * status: "available" (teal, pulsing) | "selective" (amber) | "unavailable" (grey)
    */
   availability: {
@@ -48,17 +41,6 @@ export const site = {
     height: 1254,
     alt: "Portrait of Jonathan Ferreira Dos Santos",
   },
-
-  /**
-   * Contact channels. Empty strings are hidden from the site.
-   * Fill these in with real values before publishing.
-   */
-  contact: {
-    email: "", // e.g. "hello@your-domain.com"
-    github: "", // e.g. "https://github.com/your-username"
-    linkedin: "", // e.g. "https://www.linkedin.com/in/your-profile"
-    others: [] as SocialLink[],
-  },
 };
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
@@ -75,7 +57,6 @@ export const navItems: NavItem[] = [
   { id: "experience", label: "Experience", index: "03" },
   { id: "projects", label: "Projects", index: "04" },
   { id: "about", label: "About", index: "05" },
-  { id: "contact", label: "Contact", index: "06" },
 ];
 
 export interface HeroStat {
@@ -93,13 +74,3 @@ export const heroStats: HeroStat[] = [
   { value: 60, suffix: "%", label: "Faster responses & fewer requests on the Vivo Aura API" },
   { value: 38.89, decimals: 2, suffix: "%", label: "Less CSS shipped on AMP pages" },
 ];
-
-/** Returns the configured social links that actually have a value. */
-export function getContactLinks(): SocialLink[] {
-  const { email, github, linkedin, others } = site.contact;
-  const links: SocialLink[] = [];
-  if (email) links.push({ label: "Email", href: `mailto:${email}`, handle: email });
-  if (github) links.push({ label: "GitHub", href: github, handle: github.replace(/^https?:\/\/(www\.)?/, "") });
-  if (linkedin) links.push({ label: "LinkedIn", href: linkedin, handle: linkedin.replace(/^https?:\/\/(www\.)?/, "") });
-  return [...links, ...others.filter((l) => l.href)];
-}
